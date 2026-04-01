@@ -1,0 +1,995 @@
+# ====================== SYMBOLISCHE AUFGABEN ======================
+
+# --- Addition & Subtraktion ---
+- type: symbolic
+  template: "{a} + {b}"
+  ranges:
+    a: [0, 10]
+    b: [0, 10]
+  min_level: 1
+
+- type: symbolic
+  template: "{a} - {b}"
+  ranges:
+    a: [0, 10]
+    b: [0, 10]
+  min_level: 1
+
+- type: symbolic
+  template: "{a} + {b} + {c}"
+  ranges:
+    a: [5, 30]
+    b: [5, 30]
+    c: [5, 30]
+  min_level: 1
+
+- type: symbolic
+  template: "{a} - {b} + {c}"
+  ranges:
+    a: [20, 50]
+    b: [5, 20]
+    c: [5, 20]
+  min_level: 2
+
+- type: symbolic
+  template: "{a} + {b} - {c}"
+  ranges:
+    a: [20, 50]
+    b: [5, 20]
+    c: [5, 20]
+  min_level: 2
+
+# --- Multiplikation & Division ---
+- type: symbolic
+  template: "{a} * {b}"
+  ranges:
+    a: [0, 10]
+    b: [0, 10]
+  min_level: 2
+
+- type: symbolic
+  template: "{a} * {b} + {c}"
+  ranges:
+    a: [2, 10]
+    b: [2, 10]
+    c: [1, 20]
+  min_level: 3
+
+- type: symbolic
+  template: "{a} * {b} - {c}"
+  ranges:
+    a: [2, 10]
+    b: [2, 10]
+    c: [1, 15]
+  min_level: 3
+
+- type: symbolic
+  template: "{a} + {b} * {c}"
+  ranges:
+    a: [0, 10]
+    b: [0, 10]
+    c: [0, 10]
+  min_level: 3
+
+- type: symbolic
+  template: "({a} + {b}) * {c}"
+  ranges:
+    a: [2, 10]
+    b: [2, 10]
+    c: [2, 5]
+  min_level: 3
+
+- type: symbolic
+  template: "({a} - {b}) * {c}"
+  ranges:
+    a: [10, 20]
+    b: [2, 9]
+    c: [2, 5]
+  min_level: 4
+
+- type: symbolic
+  template: "{a} / {b}"
+  ranges:
+    a: [0, 10]
+    b: [1, 10]
+  min_level: 4
+
+- type: symbolic
+  template: "{a} * {b} + {c} * {d}"
+  ranges:
+    a: [2, 8]
+    b: [2, 8]
+    c: [2, 8]
+    d: [2, 8]
+  min_level: 4
+
+# --- Komplexere Ausdrücke ---
+- type: symbolic
+  template: "{a} - {b} * {c} * {d} + {e}"
+  ranges:
+    a: [0, 10]
+    b: [0, 10]
+    c: [0, 10]
+    d: [0, 10]
+    e: [0, 10]
+  min_level: 5
+
+- type: symbolic
+  template: "({a} + {b}) * ({c} + {d})"
+  ranges:
+    a: [2, 8]
+    b: [2, 8]
+    c: [2, 8]
+    d: [2, 8]
+  min_level: 5
+
+# --- Größere Zahlen ---
+- type: symbolic
+  template: "{a} + {b}"
+  ranges:
+    a: [10, 99]
+    b: [10, 99]
+  min_level: 2
+
+- type: symbolic
+  template: "{a} - {b}"
+  ranges:
+    a: [20, 99]
+    b: [10, 50]
+  min_level: 2
+
+- type: symbolic
+  template: "{a} * {b}"
+  ranges:
+    a: [10, 25]
+    b: [2, 9]
+  min_level: 3
+
+- type: symbolic
+  template: "{a} + {b}"
+  ranges:
+    a: [100, 500]
+    b: [100, 500]
+  min_level: 4
+
+- type: symbolic
+  template: "{a} - {b}"
+  ranges:
+    a: [200, 999]
+    b: [100, 500]
+  min_level: 4
+
+
+# ====================== EINHEITENAUFGABEN ======================
+
+# --- Gewicht ---
+- type: unit
+  display_template: "{a} kg + {b} g = ? g"
+  ranges:
+    a: [1, 5]
+    b: [100, 900]
+  unit_expr: "a * kilogram + b * gram"
+  target_unit: gram
+  min_level: 1
+
+- type: unit
+  display_template: "{a} kg + {b} kg = ? g"
+  ranges:
+    a: [1, 5]
+    b: [1, 5]
+  unit_expr: "a * kilogram + b * kilogram"
+  target_unit: gram
+  min_level: 1
+
+# --- Zeit ---
+- type: unit
+  display_template: "{a} h + {b} min = ? min"
+  ranges:
+    a: [1, 3]
+    b: [10, 50]
+  unit_expr: "a * hour + b * minute"
+  target_unit: minute
+  min_level: 1
+
+- type: unit
+  display_template: "{a} h + {b} h = ? min"
+  ranges:
+    a: [1, 4]
+    b: [1, 4]
+  unit_expr: "a * hour + b * hour"
+  target_unit: minute
+  min_level: 1
+
+# --- Länge ---
+- type: unit
+  display_template: "{a} m + {b} cm = ? cm"
+  ranges:
+    a: [1, 10]
+    b: [10, 99]
+  unit_expr: "a * meter + b * centimeter"
+  target_unit: centimeter
+  min_level: 2
+
+- type: unit
+  display_template: "{a} m + {b} m = ? cm"
+  ranges:
+    a: [1, 5]
+    b: [1, 5]
+  unit_expr: "a * meter + b * meter"
+  target_unit: centimeter
+  min_level: 2
+
+# --- Volumen ---
+- type: unit
+  display_template: "{a} l + {b} ml = ? ml"
+  ranges:
+    a: [1, 5]
+    b: [100, 900]
+  unit_expr: "a * liter + b * milliliter"
+  target_unit: milliliter
+  min_level: 3
+
+- type: unit
+  display_template: "{a} l + {b} l = ? ml"
+  ranges:
+    a: [1, 4]
+    b: [1, 4]
+  unit_expr: "a * liter + b * liter"
+  target_unit: milliliter
+  min_level: 3
+
+
+# ====================== TEXTAUFGABEN ======================
+
+# --- Addition ---
+- type: word
+  templates:
+    - "{name} hat {a} {item}. Dann bekommt {name} noch {b} {item} geschenkt. Wie viele {item} hat {name} jetzt?"
+    - "{name} sammelt {item}. Zuerst hat {name} {a} Stück, dann findet {name} noch {b} mehr. Wie viele sind es jetzt?"
+  ranges:
+    a: [8, 35]
+    b: [5, 25]
+  operation: add
+  min_level: 1
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} hat {a} Euro gespart. Zum Geburtstag bekommt {name} noch {b} Euro. Wie viel Geld hat {name} jetzt?"
+    - "{name} hat {a} Euro Taschengeld und bekommt {b} Euro dazu. Wie viel hat {name} insgesamt?"
+  ranges:
+    a: [10, 50]
+    b: [5, 30]
+  operation: add
+  unit: "€"
+  min_level: 1
+
+- type: word
+  templates:
+    - "In der Klasse sitzen {a} Mädchen und {b} Jungen. Wie viele Kinder sind das insgesamt?"
+  ranges:
+    a: [10, 18]
+    b: [10, 18]
+  operation: add
+  min_level: 1
+
+# --- Subtraktion ---
+- type: word
+  templates:
+    - "{name} hat {a} {item} und gibt {b} davon weiter. Wie viele {item} hat {name} noch?"
+    - "{name} hatte {a} {item}, aber {b} davon gingen kaputt. Wie viele hat {name} noch?"
+  ranges:
+    a: [15, 40]
+    b: [5, 14]
+  operation: sub
+  min_level: 1
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} hat {a} Euro und kauft sich etwas für {b} Euro. Wie viel Geld bleibt übrig?"
+  ranges:
+    a: [20, 50]
+    b: [5, 19]
+  operation: sub
+  unit: "€"
+  min_level: 1
+
+- type: word
+  templates:
+    - "Ein Buch hat {a} Seiten. {name} hat bereits {b} Seiten gelesen. Wie viele Seiten fehlen noch?"
+  ranges:
+    a: [80, 200]
+    b: [20, 79]
+  operation: sub
+  min_level: 2
+
+# --- Multiplikation ---
+- type: word
+  templates:
+    - "{name} hat {a} Packungen mit je {b} {item}. Wie viele {item} hat {name} insgesamt?"
+    - "Es gibt {a} Körbe, in jedem liegen {b} {item}. Wie viele {item} sind das insgesamt?"
+  ranges:
+    a: [3, 12]
+    b: [3, 12]
+  operation: mul
+  min_level: 1
+
+- type: word
+  templates:
+    - "{name} liest jeden Tag {b} Seiten. Wie viele Seiten liest {name} in {a} Tagen?"
+  ranges:
+    a: [5, 14]
+    b: [3, 12]
+  operation: mul
+  min_level: 2
+
+- type: word
+  templates:
+    - "Ein Parkplatz hat {a} Reihen mit je {b} Stellplätzen. Wie viele Autos passen insgesamt hin?"
+    - "Ein Regal hat {a} Fächer. In jedes Fach passen {b} Bücher. Wie viele Bücher passen insgesamt?"
+  ranges:
+    a: [4, 10]
+    b: [4, 10]
+  operation: mul
+  min_level: 2
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} kauft {a} Hefte für je {b} Euro. Wie viel muss {name} insgesamt bezahlen?"
+  ranges:
+    a: [2, 8]
+    b: [2, 6]
+  operation: mul
+  unit: "€"
+  min_level: 2
+
+# --- Division ---
+- type: word
+  templates:
+    - "{name} verteilt {a} {item} gleichmäßig auf {b} Kinder. Wie viele {item} bekommt jedes Kind?"
+    - "{a} {item} werden auf {b} Teller gleichmäßig verteilt. Wie viele kommen auf jeden Teller?"
+  ranges:
+    a: [12, 48]
+    b: [2, 8]
+  operation: div
+  min_level: 3
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} hat {a} Euro und möchte {item} kaufen, die je {b} Euro kosten. Wie viele kann {name} kaufen?"
+  ranges:
+    a: [12, 36]
+    b: [2, 6]
+  operation: div
+  unit: "Stück"
+  min_level: 3
+
+# --- Textaufgaben mit Einheiten ---
+- type: word
+  templates:
+    - "{name} kauft {a} kg und {b} g Mehl. Wie viele Gramm Mehl hat {name} insgesamt?"
+  ranges:
+    a: [1, 5]
+    b: [100, 900]
+  operation: add
+  unit_expr: "a * kilogram + b * gram"
+  target_unit: gram
+  min_level: 2
+
+- type: word
+  templates:
+    - "{name} springt {a} m und {b} cm weit. Wie viele Zentimeter sind das insgesamt?"
+    - "Ein Baum ist {a} m und {b} cm hoch. Wie hoch ist er in Zentimetern?"
+  ranges:
+    a: [1, 5]
+    b: [10, 99]
+  operation: add
+  unit_expr: "a * meter + b * centimeter"
+  target_unit: centimeter
+  min_level: 3
+
+- type: word
+  templates:
+    - "{name} trinkt {a} l und {b} ml Wasser. Wie viele Milliliter sind das insgesamt?"
+    - "Ein Eimer fasst {a} l und {b} ml. Wie viel ist das in Millilitern?"
+  ranges:
+    a: [1, 3]
+    b: [100, 900]
+  operation: add
+  unit_expr: "a * liter + b * milliliter"
+  target_unit: milliliter
+  min_level: 3
+
+# --- Textaufgaben mit mehr als zwei Variablen ---
+
+# Addition mit drei Summanden
+- type: word
+  templates:
+    - "{name} kauft {a} {item}, {b} Äpfel und {c} Orangen. Wie viele Früchte sind das insgesamt?"
+    - "{name} hat {a} rote, {b} blaue und {c} grüne {item}. Wie viele {item} hat {name} insgesamt?"
+  ranges:
+    a: [3, 15]
+    b: [3, 15]
+    c: [3, 15]
+  operation: add
+  formula: "a + b + c"
+  min_level: 2
+
+- type: word
+  templates:
+    - "Am Montag liest {name} {a} Seiten, am Dienstag {b} Seiten und am Mittwoch {c} Seiten. Wie viele Seiten hat {name} insgesamt gelesen?"
+  ranges:
+    a: [5, 25]
+    b: [5, 25]
+    c: [5, 25]
+  operation: add
+  formula: "a + b + c"
+  min_level: 2
+
+- type: word
+  templates:
+    - "{name} sammelt Punkte: Im ersten Spiel {a} Punkte, im zweiten {b} und im dritten {c}. Wie viele Punkte hat {name} insgesamt?"
+  ranges:
+    a: [10, 50]
+    b: [10, 50]
+    c: [10, 50]
+  operation: add
+  formula: "a + b + c"
+  min_level: 2
+
+# Gemischte Addition und Subtraktion
+- type: word
+  no_scale: true
+  templates:
+    - "{name} hat {a} Euro. {name} bekommt {b} Euro Taschengeld, gibt aber {c} Euro für ein Heft aus. Wie viel hat {name} danach?"
+    - "{name} startet mit {a} Punkten, gewinnt {b} dazu, verliert aber {c}. Wie viele Punkte hat {name} am Ende?"
+  ranges:
+    a: [10, 30]
+    b: [5, 20]
+    c: [3, 15]
+  operation: add
+  formula: "a + b - c"
+  unit: "€"
+  min_level: 3
+
+- type: word
+  templates:
+    - "Im Bus sitzen {a} Personen. An der ersten Haltestelle steigen {b} aus und {c} ein. Wie viele Personen sind jetzt im Bus?"
+  ranges:
+    a: [15, 35]
+    b: [3, 12]
+    c: [3, 12]
+  operation: add
+  formula: "a - b + c"
+  min_level: 3
+
+# Multiplikation mit Zusatz
+- type: word
+  templates:
+    - "{name} kauft {a} Packungen mit je {b} {item} und bekommt {c} {item} dazu geschenkt. Wie viele {item} hat {name} insgesamt?"
+  ranges:
+    a: [3, 8]
+    b: [3, 8]
+    c: [1, 10]
+  operation: mul
+  formula: "a * b + c"
+  min_level: 3
+
+- type: word
+  templates:
+    - "Es gibt {a} Tische, an jedem sitzen {b} Kinder. {c} Kinder stehen noch daneben. Wie viele Kinder sind es insgesamt?"
+  ranges:
+    a: [3, 8]
+    b: [3, 6]
+    c: [1, 8]
+  operation: mul
+  formula: "a * b + c"
+  min_level: 3
+
+# Zwei getrennte Gruppen addieren
+- type: word
+  templates:
+    - "{name} kauft {a} Packungen Kekse à {b} Stück und {c} Packungen Bonbons à {d} Stück. Wie viele Süßigkeiten sind das insgesamt?"
+  ranges:
+    a: [2, 5]
+    b: [5, 10]
+    c: [2, 5]
+    d: [5, 10]
+  operation: add
+  formula: "a * b + c * d"
+  min_level: 4
+
+- type: word
+  templates:
+    - "In {a} Schachteln liegen je {b} rote Stifte und in {c} Schachteln je {d} blaue Stifte. Wie viele Stifte sind das insgesamt?"
+  ranges:
+    a: [2, 6]
+    b: [4, 8]
+    c: [2, 6]
+    d: [4, 8]
+  operation: add
+  formula: "a * b + c * d"
+  min_level: 4
+
+# --- Einheitenaufgaben mit mehr als zwei Variablen ---
+
+# Gewicht: 3 Variablen
+- type: unit
+  display_template: "{a} kg + {b} g + {c} g = ? g"
+  ranges:
+    a: [1, 4]
+    b: [100, 500]
+    c: [100, 400]
+  unit_expr: "a * kilogram + b * gram + c * gram"
+  target_unit: gram
+  min_level: 2
+
+- type: unit
+  display_template: "{a} kg + {b} kg + {c} g = ? g"
+  ranges:
+    a: [1, 3]
+    b: [1, 3]
+    c: [100, 900]
+  unit_expr: "a * kilogram + b * kilogram + c * gram"
+  target_unit: gram
+  min_level: 3
+
+# Zeit: 3 Variablen
+- type: unit
+  display_template: "{a} h + {b} h + {c} min = ? min"
+  ranges:
+    a: [1, 3]
+    b: [1, 3]
+    c: [5, 55]
+  unit_expr: "a * hour + b * hour + c * minute"
+  target_unit: minute
+  min_level: 2
+
+- type: unit
+  display_template: "{a} h + {b} min + {c} min = ? min"
+  ranges:
+    a: [1, 4]
+    b: [5, 30]
+    c: [5, 30]
+  unit_expr: "a * hour + b * minute + c * minute"
+  target_unit: minute
+  min_level: 2
+
+# Länge: 3 Variablen
+- type: unit
+  display_template: "{a} m + {b} m + {c} cm = ? cm"
+  ranges:
+    a: [1, 5]
+    b: [1, 5]
+    c: [10, 90]
+  unit_expr: "a * meter + b * meter + c * centimeter"
+  target_unit: centimeter
+  min_level: 3
+
+- type: unit
+  display_template: "{a} m + {b} cm + {c} cm = ? cm"
+  ranges:
+    a: [1, 8]
+    b: [10, 50]
+    c: [10, 50]
+  unit_expr: "a * meter + b * centimeter + c * centimeter"
+  target_unit: centimeter
+  min_level: 3
+
+# Volumen: 3 Variablen
+- type: unit
+  display_template: "{a} l + {b} l + {c} ml = ? ml"
+  ranges:
+    a: [1, 3]
+    b: [1, 3]
+    c: [100, 800]
+  unit_expr: "a * liter + b * liter + c * milliliter"
+  target_unit: milliliter
+  min_level: 3
+
+- type: unit
+  display_template: "{a} l + {b} ml + {c} ml = ? ml"
+  ranges:
+    a: [1, 4]
+    b: [100, 400]
+    c: [100, 400]
+  unit_expr: "a * liter + b * milliliter + c * milliliter"
+  target_unit: milliliter
+  min_level: 3
+
+# Gemischte Einheiten: 4 Variablen (anspruchsvoll)
+- type: unit
+  display_template: "{a} kg + {b} kg + {c} g + {d} g = ? g"
+  ranges:
+    a: [1, 3]
+    b: [1, 3]
+    c: [100, 400]
+    d: [100, 400]
+  unit_expr: "a * kilogram + b * kilogram + c * gram + d * gram"
+  target_unit: gram
+  min_level: 4
+
+- type: unit
+  display_template: "{a} h + {b} h + {c} min + {d} min = ? min"
+  ranges:
+    a: [1, 3]
+    b: [1, 3]
+    c: [5, 25]
+    d: [5, 25]
+  unit_expr: "a * hour + b * hour + c * minute + d * minute"
+  target_unit: minute
+  min_level: 4
+
+- type: unit
+  display_template: "{a} m + {b} m + {c} cm + {d} cm = ? cm"
+  ranges:
+    a: [1, 4]
+    b: [1, 4]
+    c: [10, 40]
+    d: [10, 40]
+  unit_expr: "a * meter + b * meter + c * centimeter + d * centimeter"
+  target_unit: centimeter
+  min_level: 4
+
+
+# ====================== WEITERE AUFGABEN ======================
+
+# --- Weitere Rechenaufgaben (symbolisch) ---
+# (werden über problems.yaml als word-type hinzugefügt da sie Kontext brauchen)
+
+# --- Weitere Textaufgaben: Subtraktion ---
+- type: word
+  templates:
+    - "Eine Schachtel enthält {a} Plätzchen. {name} isst {b} davon. Wie viele sind noch übrig?"
+    - "{name} hat {a} Punkte gesammelt und verliert {b} davon. Wie viele Punkte hat {name} noch?"
+  ranges:
+    a: [30, 80]
+    b: [10, 29]
+  operation: sub
+  min_level: 1
+
+- type: word
+  templates:
+    - "Ein Zug hat {a} Sitzplätze. {b} davon sind belegt. Wie viele Plätze sind noch frei?"
+    - "Ein Kino hat {a} Plätze. {b} Tickets wurden verkauft. Wie viele Plätze sind noch frei?"
+  ranges:
+    a: [80, 200]
+    b: [20, 79]
+  operation: sub
+  min_level: 2
+
+# --- Weitere Textaufgaben: Multiplikation ---
+- type: word
+  templates:
+    - "Ein Bauer hat {a} Felder. Auf jedem wachsen {b} Obstbäume. Wie viele Bäume hat er insgesamt?"
+    - "In einem Tierheim leben {a} Katzen. Jede Katze hat {b} Junge bekommen. Wie viele Junge sind das insgesamt?"
+  ranges:
+    a: [4, 12]
+    b: [3, 9]
+  operation: mul
+  min_level: 2
+
+- type: word
+  templates:
+    - "{name} liest {b} Seiten pro Tag. Wie viele Seiten liest {name} in {a} Tagen?"
+    - "Ein Drucker druckt {b} Seiten pro Minute. Wie viele Seiten druckt er in {a} Minuten?"
+  ranges:
+    a: [5, 14]
+    b: [4, 12]
+  operation: mul
+  min_level: 2
+
+# --- Weitere Textaufgaben: Division ---
+- type: word
+  templates:
+    - "{a} Schüler werden in Gruppen zu je {b} aufgeteilt. Wie viele Gruppen gibt es?"
+    - "{a} Äpfel werden gleichmäßig auf {b} Körbe verteilt. Wie viele Äpfel sind in jedem Korb?"
+  ranges:
+    a: [20, 60]
+    b: [2, 8]
+  operation: div
+  min_level: 3
+
+- type: word
+  templates:
+    - "{name} hat {a} Minuten Zeit und braucht für jede Aufgabe {b} Minuten. Wie viele Aufgaben kann {name} lösen?"
+    - "{a} Bonbons werden auf {b} Kinder aufgeteilt. Wie viele bekommt jedes Kind?"
+  ranges:
+    a: [20, 60]
+    b: [2, 6]
+  operation: div
+  min_level: 3
+
+# --- Weitere Textaufgaben: gemischt mit mehreren Variablen ---
+- type: word
+  templates:
+    - "{name} kauft {a} Äpfel, {b} Birnen und {c} Orangen. Wie viel Obst hat {name} insgesamt?"
+    - "In drei Körben liegen {a}, {b} und {c} Eier. Wie viele Eier sind das insgesamt?"
+  ranges:
+    a: [5, 20]
+    b: [5, 20]
+    c: [5, 20]
+  operation: add
+  formula: "a + b + c"
+  min_level: 2
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} hat {a} Euro. {name} gibt {b} Euro für ein Buch und {c} Euro für einen Stift aus. Wie viel hat {name} noch?"
+  ranges:
+    a: [30, 60]
+    b: [5, 12]
+    c: [2, 6]
+  operation: sub
+  formula: "a - b - c"
+  unit: "€"
+  min_level: 3
+
+- type: word
+  templates:
+    - "In der Klasse gibt es {a} Mädchen und {b} Jungen. {c} Kinder sind heute krank. Wie viele sind da?"
+  ranges:
+    a: [10, 18]
+    b: [10, 18]
+    c: [1, 5]
+  operation: sub
+  formula: "a + b - c"
+  min_level: 2
+
+# --- Weitere Einheitenaufgaben ---
+- type: unit
+  display_template: "{a} kg − {b} g = ? g"
+  ranges:
+    a: [2, 5]
+    b: [100, 900]
+  unit_expr: "a * kilogram - b * gram"
+  target_unit: gram
+  min_level: 3
+
+- type: unit
+  display_template: "{a} l − {b} ml = ? ml"
+  ranges:
+    a: [2, 5]
+    b: [100, 900]
+  unit_expr: "a * liter - b * milliliter"
+  target_unit: milliliter
+  min_level: 3
+
+- type: unit
+  display_template: "{a} m − {b} cm = ? cm"
+  ranges:
+    a: [2, 8]
+    b: [10, 90]
+  unit_expr: "a * meter - b * centimeter"
+  target_unit: centimeter
+  min_level: 3
+
+
+
+# ====================== GEOMETRIE-AUFGABEN ======================
+
+- type: word
+  geo_shape: rectangle
+  no_scale: true
+  templates:
+    - "Ein Rechteck ist {a} cm lang und {b} cm breit. Wie groß ist der Umfang?"
+    - "Ein Garten ist {a} m lang und {b} m breit. Wie lang ist der Zaun drum herum?"
+  ranges:
+    a: [4, 20]
+    b: [3, 15]
+  operation: add
+  formula: "2 * a + 2 * b"
+  unit: "cm"
+  min_level: 2
+
+- type: word
+  geo_shape: rectangle
+  no_scale: true
+  templates:
+    - "Ein Zimmer ist {a} m lang und {b} m breit. Wie groß ist die Fläche?"
+    - "Ein Blatt Papier ist {a} cm lang und {b} cm breit. Wie groß ist seine Fläche?"
+  ranges:
+    a: [3, 12]
+    b: [2, 10]
+  operation: mul
+  formula: "a * b"
+  unit: "m²"
+  min_level: 2
+
+- type: word
+  geo_shape: square
+  no_scale: true
+  templates:
+    - "Ein Quadrat hat eine Seitenlänge von {a} cm. Wie groß ist sein Umfang?"
+    - "Ein quadratisches Feld hat eine Seite von {a} m. Wie lang ist der Zaun drum herum?"
+  ranges:
+    a: [3, 20]
+    b: [1, 1]
+  operation: mul
+  formula: "4 * a"
+  unit: "cm"
+  min_level: 1
+
+- type: word
+  geo_shape: square
+  no_scale: true
+  templates:
+    - "Ein Quadrat hat eine Seitenlänge von {a} cm. Wie groß ist seine Fläche?"
+    - "Ein quadratisches Spielfeld hat eine Seitenlänge von {a} m. Wie groß ist die Fläche?"
+  ranges:
+    a: [3, 15]
+    b: [1, 1]
+  operation: mul
+  formula: "a * a"
+  unit: "cm²"
+  min_level: 2
+
+- type: word
+  geo_shape: triangle
+  no_scale: true
+  templates:
+    - "Ein Dreieck hat die Seiten {a} cm, {b} cm und {c} cm. Wie groß ist der Umfang?"
+  ranges:
+    a: [3, 15]
+    b: [3, 15]
+    c: [3, 15]
+  operation: add
+  formula: "a + b + c"
+  unit: "cm"
+  min_level: 2
+
+- type: word
+  geo_shape: triangle
+  no_scale: true
+  templates:
+    - "Ein Dreieck hat eine Grundlinie von {a} cm und eine Höhe von {b} cm. Wie groß ist die Fläche?"
+  ranges:
+    a: [4, 20]
+    b: [2, 10]
+  operation: mul
+  formula: "a * b // 2"
+  unit: "cm²"
+  min_level: 3
+
+
+# ====================== UHRZEIT-AUFGABEN ======================
+
+- type: word
+  no_scale: true
+  templates:
+    - "Ein Zug fährt {a} Stunden und {b} Minuten. Wie viele Minuten ist der Zug insgesamt unterwegs?"
+    - "{name} wandert {a} Stunden und {b} Minuten. Wie lange ist {name} insgesamt unterwegs (in Minuten)?"
+  ranges:
+    a: [1, 3]
+    b: [10, 50]
+  operation: add
+  unit_expr: "a * hour + b * minute"
+  target_unit: minute
+  min_level: 2
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} fängt um {a}:00 Uhr mit den Hausaufgaben an und braucht {b} Minuten. Um wie viel Uhr ist {name} fertig? (Antwort in Minuten seit Mitternacht)"
+    - "Der Unterricht beginnt um {a}:00 Uhr und dauert {b} Minuten. Wann endet er? (Antwort in Minuten seit Mitternacht)"
+  ranges:
+    a: [8, 14]
+    b: [15, 60]
+  operation: add
+  formula: "a * 60 + b"
+  unit: "min"
+  min_level: 2
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} schläft um {a}:00 Uhr ein und wacht {b} Stunden später auf. Um wie viel Uhr wacht {name} auf?"
+  ranges:
+    a: [20, 22]
+    b: [7, 9]
+  operation: add
+  formula: "(a + b) % 24"
+  unit: "Uhr"
+  min_level: 1
+
+- type: unit
+  no_scale: true
+  display_template: "Von {a}:00 Uhr bis {b}:00 Uhr – wie viele Minuten sind das?"
+  ranges:
+    a: [8, 11]
+    b: [12, 16]
+  unit_expr: "(b - a) * hour"
+  target_unit: minute
+  min_level: 2
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} joggt {a} Minuten und macht danach {b} Minuten Pause. Wie lange ist {name} insgesamt unterwegs?"
+    - "Der Schulweg dauert {a} Minuten hin und {b} Minuten zurück. Wie lange ist {name} insgesamt unterwegs?"
+  ranges:
+    a: [15, 45]
+    b: [10, 30]
+  operation: add
+  formula: "a + b"
+  unit: "min"
+  min_level: 1
+
+
+# ====================== GELD-AUFGABEN ======================
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} bezahlt {a} Euro und gibt einen {b}-Euro-Schein. Wie viel Wechselgeld bekommt {name}?"
+    - "{name} kauft etwas für {a} Euro und zahlt mit {b} Euro. Wie viel bekommt {name} zurück?"
+  ranges:
+    a: [1, 9]
+    b: [10, 10]
+  operation: sub
+  formula: "b - a"
+  unit: "€"
+  min_level: 1
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} kauft {item} für {a} Euro und gibt einen {b}-Euro-Schein. Wie viel Wechselgeld bekommt {name}?"
+  ranges:
+    a: [3, 19]
+    b: [20, 20]
+  operation: sub
+  formula: "b - a"
+  unit: "€"
+  min_level: 1
+
+- type: word
+  templates:
+    - "{name} kauft {a} {item} für je {b} Euro. Wie viel kostet das insgesamt?"
+  ranges:
+    a: [2, 8]
+    b: [2, 9]
+  operation: mul
+  formula: "a * b"
+  unit: "€"
+  min_level: 2
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} hat {a} Euro gespart und kauft {b} Hefte à {c} Euro. Wie viel Geld hat {name} danach noch?"
+  ranges:
+    a: [30, 50]
+    b: [2, 4]
+    c: [2, 5]
+  operation: sub
+  formula: "a - b * c"
+  unit: "€"
+  min_level: 3
+
+- type: word
+  templates:
+    - "{name} bekommt jede Woche {a} Euro Taschengeld. Wie viel hat {name} nach {b} Wochen gespart?"
+  ranges:
+    a: [3, 8]
+    b: [2, 8]
+  operation: mul
+  formula: "a * b"
+  unit: "€"
+  min_level: 2
+
+- type: word
+  no_scale: true
+  templates:
+    - "{name} möchte sich etwas für {a} Euro kaufen und hat schon {b} Euro gespart. Wie viel Euro fehlen noch?"
+  ranges:
+    a: [20, 60]
+    b: [5, 19]
+  operation: sub
+  formula: "a - b"
+  unit: "€"
+  min_level: 1
